@@ -11,6 +11,6 @@ or building something bigger, have at it!
 All I ask is that you retain the original copyright and license
 notice as required by the MIT License.
 
-See LICENSE for the full details.
+See [LICENSE](LICENSE) for the full details.
 
 Copyright © 2026 Joseph McGurkin
