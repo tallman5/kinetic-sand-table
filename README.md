@@ -7,9 +7,11 @@ mechanical design, electronics, firmware, and controller-independent software.
 ## Current scope
 
 Version 1 is a conversion of an existing Voron 2.4 R2. It retains the original
-XY CoreXY system and gantry, mechanically fixes the gantry, removes all Z-axis
-motion/configuration, and adds a removable adjustable magnetic carriage. No CAD
-model or complete table enclosure has been approved. See
+XY CoreXY system and gantry, mechanically fixes the gantry, removes Z-axis
+hardware and operation, and adds a removable adjustable magnetic carriage.
+The Klipper config retains one unused Z rail because stock CoreXY kinematics
+requires it; Z must not be homed or moved. No CAD model or complete table
+enclosure has been approved. See
 [docs/mechanical-design.md](docs/mechanical-design.md) for requirements and
 open questions.
 

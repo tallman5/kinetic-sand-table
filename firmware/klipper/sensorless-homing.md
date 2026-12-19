@@ -20,9 +20,10 @@ The `^` requests an MCU input pull-up. Confirm the DIAG wiring and required
 pull-up/polarity for the installed Octopus revision and driver modules.
 
 Both axes currently use `homing_retract_dist: 0`, which disables the second
-homing move. The example `driver_SGTHRS` lines in `printer.cfg` are commented
-out intentionally. Determine and record a separate threshold for each axis;
-do not assume X and Y will use the same value.
+homing move. The checked-in `printer.cfg` currently sets `driver_SGTHRS: 66`
+for both axes. Treat these values as unverified until tuned on the installed
+machine; determine and record a separate threshold for each axis rather than
+assuming X and Y will use the same value.
 
 The configured 350 mm maximum and endstop positions are provisional nominal
 Voron values, not verified usable drawing travel. Verify the actual mechanical
@@ -85,6 +86,13 @@ Perform these checks before sensorless homing:
 
 Use the procedure once for X, then repeat it for Y. Do not tune both axes at
 the same time.
+
+The supervised Moonraker helper can apply trial values and record operator
+observations without editing the config. Run
+`python3 -m software.kinetic_sand_table.home_extents --url
+http://<moonraker-host>:7125 --tune-sgthrs` from the repository root. Read the
+[CLI instructions](../../software/README.md#supervised-tmc2209-sgthrs-tuning)
+before using it. It does not replace the safety checks or your judgment.
 
 1. Start with the carriage near the center of the machine. Ensure there is
    enough clear travel in the positive homing direction.

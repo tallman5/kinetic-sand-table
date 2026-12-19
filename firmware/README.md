@@ -9,7 +9,8 @@ configuration, controller fan, and idle timeout. Stock Klipper CoreXY
 kinematics requires a Z rail; it does not require the Voron's three additional
 Z motors. The Z motor and endstop hardware is currently disconnected; the
 original Z0 pin mapping is present only to allow the stock kinematics to load.
-Do not home or command Z until the hardware is connected and verified.
+Do not home or command Z; the configuration is not evidence that Z hardware is
+connected or safe.
 
 The extruder, heater bed, probe, unused fans, display/neopixel configuration,
 and printer macros remain removed.
@@ -25,12 +26,14 @@ original Voron Z0 endstop pin (PG10), which is not currently connected. The
 350 mm XY position limits are provisional nominal build-size values, not
 verified usable sand travel.
 
-The `driver_SGTHRS` values are intentionally commented out until stall
-thresholds are tuned for the installed motors. The machine is not ready for
-sensorless homing until each X/Y threshold is measured safely. It is also not
-safe to home Z until the Z motors and endstop are connected and verified.
+The current X/Y `driver_SGTHRS` settings are 66. Verify that these values have
+been tuned safely for the installed motors before homing; the software utility
+does not tune or change them. Z is not connected and must not be homed or
+commanded.
 See [Sensorless homing: X and Y](./klipper/sensorless-homing.md) for the
-per-axis setup and tuning procedure.
+per-axis setup and tuning procedure. See the [supervised XY homing and extent
+walkthrough](../software/README.md#supervised-xy-homing-and-extent-walkthrough)
+for the Moonraker utility and its operating limits.
 
 Treat this file as a starting snapshot, not homed or validated V1 machine
 firmware. Before use or modification, verify serial identifiers, board

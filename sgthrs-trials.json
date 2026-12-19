@@ -1,0 +1,206 @@
+{
+  "axes": {
+    "x": {
+      "candidate_driver_SGTHRS": null,
+      "operator_marked_gentle_success_values": [
+        115
+      ],
+      "status": "operator_finished",
+      "trials": [
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 255
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 245
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 235
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 225
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 215
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 205
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 195
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 185
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 175
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 165
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 155
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 145
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 135
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 125
+        },
+        {
+          "homing_command": "G28 X0",
+          "klipper_reported_homed": true,
+          "operator_result": "gentle_success",
+          "sgthrs": 115
+        }
+      ]
+    },
+    "y": {
+      "candidate_driver_SGTHRS": null,
+      "operator_marked_gentle_success_values": [
+        120
+      ],
+      "status": "operator_cancelled",
+      "trials": [
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 255
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 245
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 235
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 225
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 215
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 205
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 195
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 185
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 175
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 165
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 155
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 145
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 135
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "early_trigger",
+          "sgthrs": 125
+        },
+        {
+          "homing_command": "G28 Y0",
+          "klipper_reported_homed": true,
+          "operator_result": "gentle_success",
+          "sgthrs": 120
+        }
+      ]
+    }
+  },
+  "method": "operator-scored, supervised runtime threshold trials",
+  "status": "operator_cancelled",
+  "units": "SGTHRS register value",
+  "writes_config": false
+}
