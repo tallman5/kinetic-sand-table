@@ -29,6 +29,8 @@ The `driver_SGTHRS` values are intentionally commented out until stall
 thresholds are tuned for the installed motors. The machine is not ready for
 sensorless homing until each X/Y threshold is measured safely. It is also not
 safe to home Z until the Z motors and endstop are connected and verified.
+See [Sensorless homing: X and Y](./klipper/sensorless-homing.md) for the
+per-axis setup and tuning procedure.
 
 Treat this file as a starting snapshot, not homed or validated V1 machine
 firmware. Before use or modification, verify serial identifiers, board
