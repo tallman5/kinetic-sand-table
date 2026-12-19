@@ -4,13 +4,33 @@ Firmware configuration for the kinetic sand table will live here. Klipper is
 the initial V1 motion-control platform, but software architecture and pattern
 generation should remain independent of it.
 
-`klipper/printer.cfg` is the preserved baseline Voron 2.4 R2 configuration
-that has been modified only enough to start. At the time of its recording,
-only the A and B motors and controller fan were physically wired. Z hardware,
-unused heaters/sensors, endstops, extruder, bed, and other printer
-functionality had been stripped away or were not connected.
+`klipper/printer.cfg` retains the MCU, CoreXY X/Y steppers, one Z stepper/driver
+configuration, controller fan, and idle timeout. Stock Klipper CoreXY
+kinematics requires a Z rail; it does not require the Voron's three additional
+Z motors. The Z motor and endstop hardware is currently disconnected; the
+original Z0 pin mapping is present only to allow the stock kinematics to load.
+Do not home or command Z until the hardware is connected and verified.
 
-Treat this file as a starting snapshot, not validated V1 machine firmware.
-Before use or modification, verify serial identifiers, board revision, pin
-assignments, driver settings, motor orientation, homing behavior, travel
-limits, and emergency-stop capability.
+The extruder, heater bed, probe, unused fans, display/neopixel configuration,
+and printer macros remain removed.
+
+The controller fan has an explicit empty `heater:` list because Klipper
+otherwise defaults it to monitoring the extruder. It still monitors steppers
+by default and can run for electronics cooling while motors are enabled.
+
+At the time of this snapshot, only the A and B motors and controller fan were
+physically wired; no physical endstops were connected. Sensorless homing uses
+the existing Octopus X/Y TMC2209 DIAG pins (X: PG6, Y: PG9). Z uses the
+original Voron Z0 endstop pin (PG10), which is not currently connected. The
+350 mm XY position limits are provisional nominal build-size values, not
+verified usable sand travel.
+
+The `driver_SGTHRS` values are intentionally commented out until stall
+thresholds are tuned for the installed motors. The machine is not ready for
+sensorless homing until each X/Y threshold is measured safely. It is also not
+safe to home Z until the Z motors and endstop are connected and verified.
+
+Treat this file as a starting snapshot, not homed or validated V1 machine
+firmware. Before use or modification, verify serial identifiers, board
+revision, pin assignments, driver settings, motor orientation, travel limits,
+endstop/homing strategy, and emergency-stop capability.
