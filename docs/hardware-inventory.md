@@ -66,6 +66,9 @@ without first checking what is needed.
 
 ### Motors and electronics
 
+- Owner-reported: the installed XY motors are 0.9-degree, 400-step/revolution
+  motors. Confirm the label/model on both motors; the pulley tooth count and
+  belt pitch remain to be verified.
 - Motor labels/part numbers, body dimensions, shaft diameter/length/shape,
   mounting pattern, connector/wiring, and verified electrical specifications.
 - Driver/controller board model and revision, installed driver model, cooling,

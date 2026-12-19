@@ -13,8 +13,11 @@ mechanical damage. Do not begin until the prerequisites below are satisfied.
 
 | Axis | Klipper stepper | TMC2209 DIAG pin | Virtual endstop | Homing direction |
 |---|---|---|---|---|
-| X | `stepper_x` (Voron B motor) | `PG6` | `tmc2209_stepper_x:virtual_endstop` | Positive |
-| Y | `stepper_y` (Voron A motor) | `PG9` | `tmc2209_stepper_y:virtual_endstop` | Positive |
+| X | `stepper_x` (Voron B motor) | `^PG6` | `tmc2209_stepper_x:virtual_endstop` | Positive |
+| Y | `stepper_y` (Voron A motor) | `^PG9` | `tmc2209_stepper_y:virtual_endstop` | Positive |
+
+The `^` requests an MCU input pull-up. Confirm the DIAG wiring and required
+pull-up/polarity for the installed Octopus revision and driver modules.
 
 Both axes currently use `homing_retract_dist: 0`, which disables the second
 homing move. The example `driver_SGTHRS` lines in `printer.cfg` are commented
@@ -28,8 +31,10 @@ limits before homing.
 ## Prerequisites
 
 - Confirm the installed Octopus board revision, TMC2209 driver type, UART
-  operation, and the physical DIAG-to-MCU connections for PG6 and PG9. Confirm
-  any required jumpers, pull-ups, and pin polarity against the actual board
+  operation, and the physical DIAG-to-MCU connections for PG6 and PG9. On the
+  Octopus V1.1, install the documented DIAG routing jumpers for the X and Y
+  driver slots so each TMC2209 DIAG output reaches its MCU endstop input.
+  Confirm jumper positions, pull-ups, and pin polarity against the board
   documentation; do not infer them from this example.
 - Confirm each motor's wiring, rotation distance, direction, and driver
   current. Verify the XY mechanics move freely through their intended travel.
@@ -40,6 +45,9 @@ limits before homing.
   Know how to issue `M112` and recover the controller.
 - Do not tune if either axis moves in the wrong direction or the DIAG signal
   has not been verified.
+- Do not home if `QUERY_ENDSTOPS` reports X or Y as `TRIGGERED` while the
+  carriage is stationary away from the travel limits. Resolve DIAG routing or
+  signal polarity first.
 
 **Z is not connected. Do not issue bare `G28` or any command that homes or
 moves Z.** Home only the axis being tuned, for example `G28 X0` or `G28 Y0`.
@@ -151,6 +159,9 @@ before continuing. Do not use full-range moves for this check.
 ## Stop and investigate if
 
 - The carriage does not stop at maximum sensitivity.
+- The carriage never begins moving as sensitivity is reduced. In particular,
+  if it still does not move at `SGTHRS=0`, stop tuning; there is no usable
+  threshold yet.
 - The carriage moves away from the intended homing limit.
 - It repeatedly bangs/clicks at the limit or fails to complete homing.
 - The DIAG pin state, driver status, or reported homing result is unexpected.
@@ -161,6 +172,19 @@ Do not compensate for wiring or mechanical faults by choosing an extreme
 threshold. If a homing attempt stops early or fails, Klipper may not know the
 carriage's actual position; do not continue with ordinary moves until the
 position has been re-established safely.
+
+If homing returns immediately without carriage motion, check
+`QUERY_ENDSTOPS` with the carriage away from the travel limit. A virtual
+endstop that reports `TRIGGERED` at rest can indicate a DIAG wiring, pin
+polarity, or driver configuration problem. If the endstop reports `open`, use
+`STEPPER_BUZZ` to verify the motor and belt move. Also inspect
+`DUMP_TMC STEPPER=stepper_x` or `DUMP_TMC STEPPER=stepper_y` and confirm the
+reported `SGTHRS` matches the value being tested. Do not retry homing until
+the cause is understood.
+
+The current reported TMC dump had `stealth=1` and `stst=1` (idle/standstill).
+An idle `SG_RESULT` is not a useful sensorless-homing threshold test; first
+resolve any endstop that reports `TRIGGERED` while the carriage is stationary.
 
 ## Record final settings
 
