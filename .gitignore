@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Autodesk Fusion 360 and CAD temporary files
+*.f3d~
+*.f3z~
+*.autosave
+*.bak
+*.lock
+
+# Local machine configuration and secrets
+*.local.cfg
+secrets.cfg
+.env
+.env.*
+!.env.example
+
+# Operating system / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

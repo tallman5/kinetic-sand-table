@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "design": "voron_24_r2_xy_conversion",
+  "units": "mm",
+  "status": "requirements_and_measurements_pending",
+  "parameters": {
+    "frame_width": {
+      "value": null,
+      "unit": "mm",
+      "status": "unmeasured",
+      "source": null
+    },
+    "frame_depth": {
+      "value": null,
+      "unit": "mm",
+      "status": "unmeasured",
+      "source": null
+    },
+    "extrusion_profile": {
+      "value": null,
+      "unit": "profile identifier",
+      "status": "unidentified",
+      "source": null
+    },
+    "x_rail_length": {
+      "value": null,
+      "unit": "mm",
+      "status": "unmeasured",
+      "source": null
+    },
+    "y_rail_length": {
+      "value": null,
+      "unit": "mm",
+      "status": "unmeasured",
+      "source": null
+    },
+    "belt_pitch": {
+      "value": null,
+      "unit": "mm",
+      "status": "unidentified",
+      "source": null
+    },
+    "belt_width": {
+      "value": null,
+      "unit": "mm",
+      "status": "unmeasured",
+      "source": null
+    },
+    "belt_plane_offset": {
+      "value": null,
+      "unit": "mm",
+      "status": "pending_layout",
+      "source": null
+    },
+    "pulley_tooth_count": {
+      "value": null,
+      "unit": "teeth",
+      "status": "unidentified",
+      "source": null
+    },
+    "pulley_pitch_diameter": {
+      "value": null,
+      "unit": "mm",
+      "status": "unidentified",
+      "source": null
+    },
+    "gantry_fixed_z": {
+      "value": null,
+      "unit": "mm",
+      "status": "pending_measurement",
+      "source": null
+    },
+    "magnetic_carriage_mount_x": {
+      "value": null,
+      "unit": "mm",
+      "status": "pending_interface",
+      "source": null
+    },
+    "magnetic_carriage_mount_y": {
+      "value": null,
+      "unit": "mm",
+      "status": "pending_interface",
+      "source": null
+    },
+    "magnet_surface_distance": {
+      "value": null,
+      "unit": "mm",
+      "status": "experimental",
+      "source": null
+    },
+    "drawing_surface_thickness": {
+      "value": null,
+      "unit": "mm",
+      "status": "experimental",
+      "source": null
+    },
+    "sand_depth": {
+      "value": null,
+      "unit": "mm",
+      "status": "experimental",
+      "source": null
+    },
+    "gantry_clearance": {
+      "value": null,
+      "unit": "mm",
+      "status": "pending_layout",
+      "source": null
+    },
+    "usable_x_travel": {
+      "value": null,
+      "unit": "mm",
+      "status": "pending_layout",
+      "source": null
+    },
+    "usable_y_travel": {
+      "value": null,
+      "unit": "mm",
+      "status": "pending_layout",
+      "source": null
+    }
+  }
+}
