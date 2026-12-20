@@ -12,6 +12,18 @@ original Z0 pin mapping is present only to allow the stock kinematics to load.
 Do not home or command Z; the configuration is not evidence that Z hardware is
 connected or safe.
 
+The config wraps `G28`, `G0`, `G1`, and `STEPPER_BUZZ` to skip direct Z
+homing/motion requests and report that they were skipped. A bare `G28` homes
+X/Y only. For mixed XY/Z move commands, the Z component is dropped and the XY
+part is preserved. These wrappers do not make arbitrary custom macros or
+low-level force-move commands safe; do not use commands intended to move Z.
+
+`START_PRINT` homes each X/Y axis only if Klipper does not currently report it
+as homed, then moves to the midpoint of Klipper's configured XY software
+limits at 300 mm/min. Those limits are still provisional; verify them
+mechanically before relying on this macro. Test with the magnet, ball, and sand
+removed and supervise the motion.
+
 The extruder, heater bed, probe, unused fans, display/neopixel configuration,
 and printer macros remain removed.
 

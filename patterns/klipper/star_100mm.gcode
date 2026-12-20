@@ -1,0 +1,22 @@
+; Klipper XY star, 100 mm x 100 mm bounding box.
+; Centered at the workspace midpoint reached by START_PRINT.
+; The first move is a lead-in from the center to the top point; Z is disabled.
+
+START_PRINT
+SAVE_GCODE_STATE NAME=STAR100
+G91
+
+G1 X0.000 Y50.000 F300
+G1 X11.803 Y-38.197
+G1 X38.197 Y0.000
+G1 X-30.902 Y-23.606
+G1 X11.804 Y-38.197
+G1 X-30.902 Y23.607
+G1 X-30.902 Y-23.607
+G1 X11.804 Y38.197
+G1 X-30.902 Y23.606
+G1 X38.197 Y0.000
+G1 X11.803 Y38.197
+
+M400
+RESTORE_GCODE_STATE NAME=STAR100 MOVE=0

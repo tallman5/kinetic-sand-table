@@ -50,8 +50,11 @@ limits before homing.
   carriage is stationary away from the travel limits. Resolve DIAG routing or
   signal polarity first.
 
-**Z is not connected. Do not issue bare `G28` or any command that homes or
-moves Z.** Home only the axis being tuned, for example `G28 X0` or `G28 Y0`.
+**Z is not connected.** The config wraps `G28`, `G0`, `G1`, and
+`STEPPER_BUZZ` to skip direct Z requests and report this in the console; bare
+`G28` homes X/Y only. These wrappers do not cover arbitrary custom macros or
+low-level commands. Do not issue commands intended to move Z. Home only the
+axis being tuned, for example `G28 X0` or `G28 Y0`.
 
 ## Initial motor checks
 
