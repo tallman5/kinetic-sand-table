@@ -18,25 +18,29 @@ X/Y only. For mixed XY/Z move commands, the Z component is dropped and the XY
 part is preserved. These wrappers do not make arbitrary custom macros or
 low-level force-move commands safe; do not use commands intended to move Z.
 
-`START_PRINT` homes each X/Y axis only if Klipper does not currently report it
-as homed, then moves to the midpoint of Klipper's configured XY software
-limits at 300 mm/min. Those limits are still provisional; verify them
-mechanically before relying on this macro. Test with the magnet, ball, and sand
-removed and supervise the motion.
+`CENTER_CARRIAGE` moves to the midpoint of Klipper's configured XY software
+limits at 300 mm/min, but only if both X and Y are homed. `START_PRINT` homes
+each X/Y axis only if needed and then calls `CENTER_CARRIAGE`. Those limits are
+still provisional; verify them mechanically before relying on either macro.
+Test with the magnet, ball, and sand removed and supervise the motion.
 
-The extruder, heater bed, probe, unused fans, display/neopixel configuration,
-and printer macros remain removed.
+The extruder, heater bed, probe, unused fans, and unrelated printer macros
+remain removed. The Voron BTT Mini12864 display, controls, beeper, and
+three integrated RGB LEDs are enabled using the Octopus V1.1 EXP pin mapping.
+Verify the installed display revision and cable orientation before powering
+it; other Mini12864 variants may use different wiring or LED configuration.
 
 The controller fan has an explicit empty `heater:` list because Klipper
 otherwise defaults it to monitoring the extruder. It still monitors steppers
 by default and can run for electronics cooling while motors are enabled.
 
-At the time of this snapshot, only the A and B motors and controller fan were
-physically wired; no physical endstops were connected. Sensorless homing uses
-the existing Octopus X/Y TMC2209 DIAG pins (X: PG6, Y: PG9). Z uses the
-original Voron Z0 endstop pin (PG10), which is not currently connected. The
-350 mm XY position limits are provisional nominal build-size values, not
-verified usable sand travel.
+The last recorded hardware check found only the A and B motors and controller
+fan physically wired, with no physical endstops connected. The current
+Mini12864 display wiring has not been independently verified. Sensorless
+homing uses the existing Octopus X/Y TMC2209 DIAG pins (X: PG6, Y: PG9). Z
+uses the original Voron Z0 endstop pin (PG10), which is not currently
+connected. The XY position limits are provisional, not verified usable sand
+travel.
 
 The current X/Y `driver_SGTHRS` settings are 66. Verify that these values have
 been tuned safely for the installed motors before homing; the software utility
